@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router-dom"
 import HomePage from "./pages/HomePage"
 import CollectionPage from "./pages/CollectionPage"
 import Navbar from "./components/Navbar"
-import { toast, ToastContainer } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 
 const App = () =>{
   return (

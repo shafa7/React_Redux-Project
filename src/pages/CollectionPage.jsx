@@ -1,9 +1,39 @@
-import React from 'react'
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import CollectionCard from "../components/CollectionCard";
+import { clearCollection } from "../redux/features/collectionSlice"
 
 const CollectionPage = () => {
-  return (
-    <div>CollectionPage</div>
-  )
-}
+  const collection = useSelector((state) => state.collection.items);
 
-export default CollectionPage
+  const dispatch = useDispatch()
+ 
+  const clearAll = () =>{
+    dispatch(clearCollection())
+  }
+
+  return (
+    <div className="overflow-auto px-10 py-6">
+
+      <div className="flex justify-between">
+        <h2 className="text-2xl font-medium">Your Collection</h2>
+        <button onClick={()=>{
+          clearAll()
+        }} className="active:scale-95 transitiom cursor-pointer bg-red-600 px-8 py-3 text-lg font-medium rounded">Clear Collection</button>
+      </div>
+
+      <div className="flex justify-start w-full flex-wrap gap-6 overflow-auto px-10 py-6">
+        {collection.map((item, idx) => {
+          return (
+            <div key={idx}>
+              <CollectionCard item={item} />
+            </div>
+          );
+        })}
+      </div>
+
+    </div>
+  );
+};
+
+export default CollectionPage;
